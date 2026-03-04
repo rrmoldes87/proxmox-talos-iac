@@ -5,7 +5,7 @@ variable "proxmox_nodes" {
 
 variable "talos_template" {
   type    = string
-  default = "talos-template" # Cambia esto por el nombre real de tu plantilla Talos
+  default = "talos-template" # Change this to your actual Talos template name
 }
 
 variable "cluster_name" {

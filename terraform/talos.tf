@@ -8,7 +8,7 @@ data "talos_client_configuration" "this" {
   nodes                = var.control_plane_ips
 }
 
-# Generar configuración para Control Plane
+# Generate configuration for Control Plane
 data "talos_machine_configuration" "cp" {
   cluster_name     = var.cluster_name
   cluster_endpoint = "https://${var.control_plane_ips[0]}:6443"
@@ -17,7 +17,7 @@ data "talos_machine_configuration" "cp" {
   talos_version    = "v1.9.4"
 }
 
-# Generar configuración para Workers
+# Generate configuration for Workers
 data "talos_machine_configuration" "worker" {
   cluster_name     = var.cluster_name
   cluster_endpoint = "https://${var.control_plane_ips[0]}:6443"
@@ -26,13 +26,13 @@ data "talos_machine_configuration" "worker" {
   talos_version    = "v1.9.4"
 }
 
-# Generar archivos locales
+# Generate local files
 resource "local_file" "talosconfig" {
   content  = data.talos_client_configuration.this.talos_config
   filename = "${path.module}/config/talosconfig"
 }
 
-# Aplicar configuración a los Control Planes
+# Apply configuration to Control Planes
 resource "talos_machine_configuration_apply" "cp" {
   depends_on                  = [proxmox_vm_qemu.talos_control_plane]
   count                       = length(var.control_plane_ips)
@@ -71,7 +71,7 @@ resource "talos_machine_configuration_apply" "cp" {
   ]
 }
 
-# Aplicar configuración a los Workers
+# Apply configuration to Workers
 resource "talos_machine_configuration_apply" "worker" {
   depends_on                  = [proxmox_vm_qemu.talos_worker]
   count                       = length(var.worker_ips)
@@ -110,7 +110,7 @@ resource "talos_machine_configuration_apply" "worker" {
   ]
 }
 
-# Bootstrap del cluster
+# Cluster bootstrap
 resource "talos_machine_bootstrap" "this" {
   depends_on           = [talos_machine_configuration_apply.cp]
   client_configuration = talos_machine_secrets.this.client_configuration

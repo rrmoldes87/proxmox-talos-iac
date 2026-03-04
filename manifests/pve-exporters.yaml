@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: pve-exporters-sm
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: pve-exporter
+  endpoints:
+    - port: metrics
+      interval: 30s
+      path: /pve
+      params:
+        target:
+          - 192.168.1.220
+        module:
+          - default
+      relabelings:
+        - targetLabel: instance
+          replacement: pve-cluster
+        - targetLabel: __address__
+          replacement: 192.168.1.145:9221
