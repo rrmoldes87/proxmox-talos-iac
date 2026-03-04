@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Talos and Kubernetes
+kubeconfig
+talosconfig
+configs/*.yaml
+!configs/*.yaml.example
+state.json
+
+# Logs and others
+*.log
+.DS_Store
