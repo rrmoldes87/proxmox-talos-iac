@@ -1,0 +1,26 @@
+# Proxmox API Credentials
+proxmox_api_url          = "https://192.168.1.100:8006/api2/json"
+proxmox_api_token_id     = "terraform-prov@pve!token-id"
+proxmox_api_token_secret = "your-api-token-secret-here"
+
+# Talos Node Configuration
+cluster_name = "talos-proxmox-cluster"
+talos_version = "v1.12.4"
+
+# Network Configuration
+gateway = "192.168.1.1"
+node_network_mask = "/24"
+
+# Control Plane IPs
+cp_ips = [
+  "192.168.1.201",
+  "192.168.1.202",
+  "192.168.1.203"
+]
+
+# Worker IPs
+worker_ips = [
+  "192.168.1.204",
+  "192.168.1.205",
+  "192.168.1.206"
+]

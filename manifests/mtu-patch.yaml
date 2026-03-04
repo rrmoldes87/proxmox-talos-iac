@@ -1,0 +1,25 @@
+cluster:
+  network:
+    cni:
+      name: flannel
+    podSubnets:
+      - 10.244.0.0/16
+  # Configuración de Flannel con MTU 1450 para evitar descartes en Proxmox vmbr0
+  inlineManifests:
+    - name: flannel-mtu-patch
+      contents: |
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: kube-flannel-cfg
+          namespace: kube-system
+        data:
+          net-conf.json: |
+            {
+              "Network": "10.244.0.0/16",
+              "Backend": {
+                "Type": "vxlan",
+                "Port": 4789,
+                "MTU": 1450
+              }
+            }
